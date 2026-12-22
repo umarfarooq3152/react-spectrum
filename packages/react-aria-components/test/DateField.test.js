@@ -539,7 +539,7 @@ describe('DateField', () => {
     expect(input).toHaveTextContent('5/30/2000');
   });
 
-  it('should have a tab stop on every segment by default (keyboardNavigationBehavior="arrow")', () => {
+  it('should have a tab stop on every segment by default (keyboardNavigationBehavior="tab")', () => {
     let {getAllByRole} = render(
       <DateField defaultValue={new CalendarDate(2024, 12, 31)}>
         <Label>Birth date</Label>
@@ -552,9 +552,9 @@ describe('DateField', () => {
     }
   });
 
-  it('should support a single tab stop with keyboardNavigationBehavior="tab"', async () => {
+  it('should support a single tab stop with keyboardNavigationBehavior="arrow"', async () => {
     let {getAllByRole} = render(
-      <DateField keyboardNavigationBehavior="tab" defaultValue={new CalendarDate(2024, 12, 31)}>
+      <DateField keyboardNavigationBehavior="arrow" defaultValue={new CalendarDate(2024, 12, 31)}>
         <Label>Birth date</Label>
         <DateInput>{segment => <DateSegment segment={segment} />}</DateInput>
       </DateField>

@@ -42,11 +42,11 @@ export interface AriaDateFieldProps<T extends DateValue>
    */
   autoComplete?: string;
   /**
-   * Whether pressing the Tab key moves focus into and out of each individual segment
-   * (`'arrow'`), or into and out of the field as a single unit, with the Left/Right arrow
-   * keys used to move between segments (`'tab'`).
+   * Whether keyboard navigation between date segments is via the left/right arrow keys or the
+   * tab key. With `'arrow'`, the field is a single tab stop. With `'tab'`, every segment is a
+   * tab stop, and the arrow keys also move between them.
    *
-   * @default 'arrow'
+   * @default 'tab'
    */
   keyboardNavigationBehavior?: 'arrow' | 'tab';
 }
@@ -155,7 +155,7 @@ export function useDateField<T extends DateValue>(
       [labelProps.id, props['aria-labelledby']].filter(Boolean).join(' ') || undefined,
     ariaDescribedBy: describedBy,
     focusManager,
-    keyboardNavigationBehavior: props.keyboardNavigationBehavior || 'arrow'
+    keyboardNavigationBehavior: props.keyboardNavigationBehavior || 'tab'
   });
 
   let autoFocusRef = useRef(props.autoFocus);

@@ -406,11 +406,11 @@ export function useDateSegment(
         state.isDisabled || segment.type === 'dayPeriod' || segment.type === 'era' || !isEditable
           ? undefined
           : ('numeric' as const),
-      // When keyboardNavigationBehavior is 'tab', only the first segment is a Tab stop;
+      // When keyboardNavigationBehavior is 'arrow', only the first segment is a Tab stop;
       // Left/Right arrow keys (handled in useDatePickerGroup) still move focus between segments.
       tabIndex: state.isDisabled
         ? undefined
-        : keyboardNavigationBehavior === 'tab' && segment !== firstSegment
+        : keyboardNavigationBehavior === 'arrow' && segment !== firstSegment
           ? -1
           : 0,
       onFocus,
